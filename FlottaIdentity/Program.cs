@@ -9,7 +9,7 @@ namespace FlottaIdentity
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-
+            builder.Services.AddControllers();
 
             builder.Services.AddDbContext<FlottaContext>(options => {
                 string connstr = builder.Configuration.GetConnectionString("FlottaConnection");
@@ -26,7 +26,7 @@ namespace FlottaIdentity
 
 
             var app = builder.Build();
-
+          
             app.UseHttpsRedirection();
             app.UseIdentityServer();
             app.UseAuthorization();

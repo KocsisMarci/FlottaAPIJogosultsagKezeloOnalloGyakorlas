@@ -1,4 +1,5 @@
-﻿using Duende.IdentityServer.Extensions;
+﻿using Duende.IdentityModel;
+using Duende.IdentityServer.Extensions;
 using Duende.IdentityServer.Models;
 using Duende.IdentityServer.Services;
 using FlottaAPI.Models;
@@ -33,6 +34,8 @@ namespace FlottaIdentity
     new Claim("role", user.Status)
 };
 
+            var jogok = _context.Userroles.Include(u => u.Role).Where(u => u.UserId == userId).Select(u => new Claim(JwtClaimTypes.Role, u.Role.Megnevezes)).ToList();
+            claims.AddRange(jogok);
             context.IssuedClaims.AddRange(claims);
         }
 
