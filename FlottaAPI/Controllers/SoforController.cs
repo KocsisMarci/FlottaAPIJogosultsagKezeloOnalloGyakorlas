@@ -11,8 +11,6 @@ namespace FlottaAPI.Controllers
     [ApiController]
     public class SoforController : ControllerBase
     {
-
-
         private FlottaContext _context;
 
         public SoforController(FlottaContext context)
