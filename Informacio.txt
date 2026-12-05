@@ -1,0 +1,1 @@
+Ez a feladat a localhost:3307-es porthoz alkalmazkodik, mert a xamppot nem igazán tudom futtatni a 3306-os porton.
