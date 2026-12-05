@@ -34,7 +34,7 @@ new List<IdentityResource>
         ClientId = "wpf_kliens",
         // Engedélyezzük a felhasználónév + jelszó alapú belépést:
         AllowedGrantTypes = GrantTypes.ResourceOwnerPassword,
-        ClientSecrets = { new Duende.IdentityServer.Models.Secret("wpf_titkos_kulcs".Sha256()) },
+        ClientSecrets = { new Duende.IdentityServer.Models.Secret("wpf_titkos_kulcs".Sha256())},
         
         // Milyen jogosultságokat kérhet a kliens:
         AllowedScopes = { "openid", "profile", "FlottaApi" },
