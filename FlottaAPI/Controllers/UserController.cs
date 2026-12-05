@@ -1,7 +1,7 @@
 ﻿using FlottaAPI.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-
+using Microsoft.AspNetCore.Authorization;
 namespace FlottaAPI.Controllers
 {
     [Route("api/[controller]")]
@@ -16,6 +16,7 @@ namespace FlottaAPI.Controllers
             _context = context;
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("GetAllUser")]
 
         public IActionResult GetAllUser()
