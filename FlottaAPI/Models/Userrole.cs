@@ -11,7 +11,6 @@ public partial class Userrole
 
     public DateTime Kezdet { get; set; }
 
-
     [JsonIgnore]
     public virtual Role? Role { get; set; } = null!;
 
