@@ -28,7 +28,7 @@ public partial class FlottaContext : DbContext
 
     public virtual DbSet<User> Users { get; set; }
 
-    public virtual DbSet<Userrole> Userroles  { get; set; }
+    public virtual DbSet<Userrole> Userroles { get; set; }
 
    
 
