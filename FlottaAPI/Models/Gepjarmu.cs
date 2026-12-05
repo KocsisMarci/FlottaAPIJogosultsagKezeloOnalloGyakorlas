@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace FlottaAPI.Models;
 
@@ -15,5 +16,6 @@ public partial class Gepjarmu
 
     public int Ulesek { get; set; }
 
+    [JsonIgnore]
     public virtual ICollection<Kikuldottjarmu>? Kikuldottjarmus { get; set; } = new List<Kikuldottjarmu>();
 }

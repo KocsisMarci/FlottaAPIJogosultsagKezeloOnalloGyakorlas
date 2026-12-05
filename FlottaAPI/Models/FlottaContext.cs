@@ -22,13 +22,15 @@ public partial class FlottaContext : DbContext
 
     public virtual DbSet<Kikuldottjarmu> Kikuldottjarmus { get; set; }
 
+    public virtual DbSet<Role> Roles { get; set; }
+
     public virtual DbSet<Sofor> Sofors { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
 
-    //    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    //#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-    //        => optionsBuilder.UseMySql("server=localhost;port=3306;database=flotta;user=root", Microsoft.EntityFrameworkCore.ServerVersion.Parse("10.4.32-mariadb"));
+    public virtual DbSet<Userrole> Userroles { get; set; }
+
+   
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -98,6 +100,17 @@ public partial class FlottaContext : DbContext
                 .HasConstraintName("kikuldottjarmu_ibfk_2");
         });
 
+        modelBuilder.Entity<Role>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PRIMARY");
+
+            entity.ToTable("role");
+
+            entity.Property(e => e.Id).HasColumnType("int(11)");
+            entity.Property(e => e.Leiras).HasMaxLength(255);
+            entity.Property(e => e.Megnevezes).HasMaxLength(32);
+        });
+
         modelBuilder.Entity<Sofor>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
@@ -141,6 +154,31 @@ public partial class FlottaContext : DbContext
             entity.Property(e => e.Status)
                 .HasDefaultValueSql("'pending'")
                 .HasColumnType("enum('pending','active','suspended','banned')");
+        });
+
+        modelBuilder.Entity<Userrole>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToTable("userrole");
+
+            entity.HasIndex(e => e.RoleId, "RoleId");
+
+            entity.HasIndex(e => new { e.UserId, e.RoleId }, "UserId");
+
+            entity.Property(e => e.Kezdet)
+                .HasDefaultValueSql("current_timestamp()")
+                .HasColumnType("timestamp");
+            entity.Property(e => e.RoleId).HasColumnType("int(11)");
+            entity.Property(e => e.UserId).HasColumnType("int(11)");
+
+            entity.HasOne(d => d.Role).WithMany()
+                .HasForeignKey(d => d.RoleId)
+                .HasConstraintName("userrole_ibfk_1");
+
+            entity.HasOne(d => d.User).WithMany()
+                .HasForeignKey(d => d.UserId)
+                .HasConstraintName("userrole_ibfk_2");
         });
 
         OnModelCreatingPartial(modelBuilder);
