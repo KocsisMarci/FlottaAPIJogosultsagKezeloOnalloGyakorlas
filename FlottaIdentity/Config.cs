@@ -16,7 +16,6 @@ new List<IdentityResource>
             {
         new ApiScope("FlottaApi", "Saját Web API elérése", new[] { "role", "name" })
             };
-
         // Milyen kliens alkalmazások kérhetnek tokent
         public static IEnumerable<Client> Clients =>
             new List<Client>
